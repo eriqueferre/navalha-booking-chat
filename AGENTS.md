@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the customer experience as a single chat at `/`; separate chat presentation from shared booking rules for testability.
+- Store all booking data in Lovable Cloud PostgreSQL; authenticated, restricted RPCs implement atomic bookings and cancellations so concurrency cannot bypass business rules.
+- Use an in-memory anonymous authentication session for chat RPC access, never browser storage for bookings; phone recognition is a prototype limitation and production requires verified phone ownership.
+- Interpret booking dates and cancellation deadlines in America/Sao_Paulo so device time zones cannot change the shop's schedule.

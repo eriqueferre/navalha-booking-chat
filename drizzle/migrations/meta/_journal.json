@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797638344615,
+      "tag": "0000_navalha_booking_chat",
+      "breakpoints": true
+    }
+  ]
+}
